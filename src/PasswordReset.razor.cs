@@ -64,14 +64,28 @@ namespace MetaFrm.Razor
 
                 if (this.IsLoadAutoFocus)
                 {
-                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                    try
+                    {
+                        ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                    }
+                    catch (Exception ex)
+                    {
+                        Factory.Logger.Error(ex, "Error while PasswordReset.OnAfterRender() email");
+                    }
                 }
             }
 
             if (this.PasswordResetViewModel.AccessCodeVisible && !this._isFocusElement)
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
-                this._isFocusElement = true;
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+                    this._isFocusElement = true;
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while PasswordReset.OnAfterRender() inputaccesscode");
+                }
             }
         }
 
@@ -164,7 +178,15 @@ namespace MetaFrm.Razor
         private async Task OnClickFunctionAsync(string action)
         {
             await Task.Delay(100);
-            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+
+            try
+            {
+                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+            }
+            catch (Exception ex)
+            {
+                Factory.Logger.Error(ex, "Error while PasswordReset.OnClickFunctionAsync() inputaccesscode");
+            }
         }
 
 
@@ -230,14 +252,29 @@ namespace MetaFrm.Razor
             if (args.Key == "Enter" && !string.IsNullOrEmpty(this.PasswordResetViewModel.Email))
             {
                 this.GetAccessCode();
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "inputaccesscode");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while PasswordReset.EmailKeydown() inputaccesscode");
+                }
             }
         }
         private void InputAccessCodeKeydown(KeyboardEventArgs args)
         {
             if (args.Key == "Enter" && this.PasswordResetViewModel.AccessCodeVisible && this.PasswordResetViewModel.AccessCode == this.PasswordResetViewModel.InputAccessCode)
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while PasswordReset.InputAccessCodeKeydown() password");
+                }
             }
         }
 
@@ -245,7 +282,14 @@ namespace MetaFrm.Razor
         {
             if (args.Key == "Enter" && !string.IsNullOrEmpty(this.PasswordResetViewModel.Password))
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "repeatpassword");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "repeatpassword");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while PasswordReset.PasswordKeydown() repeatpassword");
+                }
             }
         }
     }
